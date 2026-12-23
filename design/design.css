@@ -349,3 +349,6 @@ p, li, dd, .faq summary { text-wrap: pretty; }
   .kino .innen { padding-top: 6.25rem; }
   .kino h1 { text-shadow: 0 0 18px rgba(251, 246, 238, .9); }
 }
+
+@media (min-width: 1000px) { .a-raster { grid-template-columns: repeat(6, minmax(0, 1fr)); } .a-kachel strong, .a-kachel:first-child strong { font-size: 1.15rem; } }
+.l-text .knopf { margin-top: 1.5rem; }

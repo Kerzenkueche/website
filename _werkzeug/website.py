@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as b
 
 PRE = ""            # für einen Entwurf in einem Unterordner: z. B. "/_entwurf"
-V = "1"             # bei Änderungen an design.css oder anfrage.js erhöhen
+V = "2"             # bei Änderungen an design.css oder anfrage.js erhöhen
 
 FAQ = [
     ("Was kostet eine personalisierte Kerze?",
@@ -23,7 +23,7 @@ FAQ = [
      "Die meisten holen ihre Kerze bei uns in Balingen-Dürrwangen ab. Versand ist auf Anfrage möglich."),
 ]
 
-WAHL = ["Taufe", "Kommunion", "Konfirmation", "Hochzeit", "Trauer", "Geburtstag", "Etwas anderes"]
+WAHL = ["Taufe", "Kommunion", "Konfirmation", "Hochzeit", "Trauer", "Geburtstag", "Schulanfang", "Etwas anderes"]
 
 
 def anfrage(wahl=WAHL, titel="", text=""):
@@ -53,6 +53,7 @@ ANLAESSE = [
     ("hochzeitskerzen", "Hochzeit", "Eure Namen, euer Datum.", "hochzeitskerze-blaetterkranz-quer.jpg", "Hochzeitskerze mit Blätterkranz"),
     ("trauerkerzen", "Trauer &amp; Gedenken", "Behutsam gestaltet, zur Erinnerung.", "trauerkerze-fuer-immer-in-unserem-herzen-quer.jpg", "Trauerkerze mit goldenem Kreuz"),
     ("geburtstagskerzen", "Geburtstag &amp; Jubiläum", "Mit Name, Zahl und Lieblingsblumen.", "geburtstagskerzen-jubilaeum.jpg", "Sechs persönliche Geburtstagskerzen"),
+    ("schulanfangskerzen", "Schulanfang", "Mit Name, Datum, ABC und Schultüten.", "schulanfangskerze-abc-schultueten.jpg", "Kerze zum Schulanfang mit ABC und Schultüten"),
 ]
 DEKO = [
     ("formkerzen-creme-gedreht.jpg", "Gedrehte Formkerzen"), ("kerzen-petrol-kugel-sechseck.jpg", "Kerzen in Petrol"),
@@ -61,7 +62,7 @@ DEKO = [
     ("schichtkerzen-tuerkis-gruen.jpg", "Schichtkerzen"), ("formkerzen-weiss-kugel-blau.jpg", "Weiße Formkerzen"),
 ]
 # Jede Kerze nur einmal je Seite: Beispiele der Startseite ohne die Kerzen aus Bühne und Anlass-Kacheln
-BEISPIELE = ["kommunionkerze-rosen-blau", "taufkerze-blaue-rosen-sonne-fische", "schulanfangskerze-abc-schultueten", "kommunionkerze-regenbogen-kreuz",
+BEISPIELE = ["kommunionkerze-rosen-blau", "taufkerze-blaue-rosen-sonne-fische", "formkerze-spirale", "kommunionkerze-regenbogen-kreuz",
              "jubilaeumskerze-fotodruck", "trauerkerze-stiller-abschied", "kommunionkerze-gruen-kelch-fische", "kerze-herz-haende"]
 
 
@@ -166,7 +167,8 @@ html = b.head("Personalisierte Kerzen aus Balingen, Zollernalbkreis | Kerzenküc
 <section class="licht">
   <div class="l-bild"><img src="/galerie/bilder/duftwachsmelts-duftlampe.jpg" alt="Duftlampe mit Duftwachs neben einer brennenden Kerze" loading="lazy"></div>
   <div class="l-text"><h2>Und einfach so, weil es schön ist.</h2>
-  <p>Windlichter mit echten Blüten, Formkerzen, Duftwachs und kleine Dekostücke aus Keramikgießmasse. Zum Verschenken oder für den eigenen Tisch.</p></div>
+  <p>Windlichter mit echten Blüten, Formkerzen, Duftwachs und kleine Dekostücke aus Keramikgießmasse. Zum Verschenken oder für den eigenen Tisch.</p>
+  <a class="knopf" href="/dekokerzen/">Deko-Kerzen ansehen</a></div>
   <ul class="streifen" tabindex="0" aria-label="Deko- und Formkerzen">
 {deko}
   </ul>
@@ -248,6 +250,7 @@ b.write("index.html", fertig(html))
 UNTER = {
     "taufkerzen": ["Taufe"], "kommunion-konfirmation": ["Kommunion", "Konfirmation"], "hochzeitskerzen": ["Hochzeit"],
     "trauerkerzen": ["Trauer"], "geburtstagskerzen": ["Geburtstag"],
+    "schulanfangskerzen": ["Schulanfang"], "dekokerzen": ["Deko"],
 }
 
 
@@ -271,6 +274,8 @@ TITEL = {
     "hochzeitskerzen": (["hochzeitskerze-blaetterkranz-quer"], None),
     "trauerkerzen": (["trauerkerze-fuer-immer-in-unserem-herzen-quer", "trauerkerze-stiller-abschied"], None),
     "geburtstagskerzen": (["geburtstagskerzen-jubilaeum", "jubilaeumskerze-fotodruck"], None),
+    "schulanfangskerzen": (["schulanfangskerze-abc-schultueten"], None),
+    "dekokerzen": (["formkerzen-creme-gedreht", "windlicht-gepresste-blueten"], ["formkerzen-creme-gedreht", "windlicht-gepresste-blueten"]),
 }
 ALT = {kurzname(g): g.get("titel", "") for g in b.GALERIE}
 from PIL import Image
@@ -310,6 +315,8 @@ for slug, wahl in UNTER.items():
     h = ersetze(r'<a href="https://wa\.me[^>]*class="btn btn--primary".*?</a>', '<a href="#kontakt" class="btn btn--primary">Jetzt anfragen</a>', h)
     h = ersetze(r'<ol class="steps">.*?</ol>', WEG, h)
     h = h.replace("So entsteht eure Kerze.", "So kommt ihr zu eurer Kerze.")
+    if slug == "dekokerzen":
+        h = h.replace("Was wir für euch gestalten.", "Was es bei uns gibt.")
     b.write(f"{slug}/index.html", fertig(h))
 for rel in ("galerie/index.html", "impressum/index.html", "datenschutz/index.html", "widerruf/index.html", "404.html"):
     h = lesen(rel)

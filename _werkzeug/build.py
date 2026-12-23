@@ -17,6 +17,8 @@ ANLAESSE = [
     ("hochzeitskerzen", "Hochzeitskerzen"),
     ("trauerkerzen", "Trauer & Gedenken"),
     ("geburtstagskerzen", "Geburtstag & Jubiläum"),
+    ("schulanfangskerzen", "Schulanfang"),
+    ("dekokerzen", "Deko- & Formkerzen"),
 ]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>'
@@ -852,6 +854,61 @@ PAGES.append(dict(
     cta_title="Geburtstags- oder Jubiläumskerze anfragen",
 ))
 
+PAGES.append(dict(
+    slug="schulanfangskerzen", key="schule", name="Schulanfang",
+    title="Schulanfangskerze mit Namen in Balingen | Kerzenküche",
+    desc="Persönliche Kerze zur Einschulung mit Name, Datum, ABC und Schultüten – von Hand gestaltet in Balingen für den ganzen Zollernalbkreis.",
+    eyebrow="Schulanfang",
+    h1="Kerzen zum <em>Schulanfang.</em>",
+    intro="Der erste Schultag ist ein großer Tag. Eine eigene Kerze mit Name und Datum erinnert daran – für den Einschulungsgottesdienst, den Tisch zu Hause oder als Geschenk von Paten und Großeltern.",
+    img=("/galerie/bilder/schulanfangskerze-abc-schultueten.jpg", 1600, 1600, "Kerze zum Schulanfang mit ABC, Schultüten, Name und Datum"),
+    options=[
+        ("Name &amp; Datum", "Der Name eures Kindes und das Datum der Einschulung."),
+        ("ABC", "Die ersten Buchstaben, bunt wie auf der Tafel."),
+        ("Schultüten", "Kleine Schultüten als Motiv, in den Lieblingsfarben eures Kindes."),
+        ("Eure Ideen", "Ein anderes Motiv oder bestimmte Farben? Schreibt uns, was ihr euch vorstellt."),
+    ],
+    note="Ihr schenkt die Kerze als Paten oder Großeltern? Dann reichen uns Name, Einschulungsdatum und die Lieblingsfarben des Kindes.",
+    faq=[
+        ("Wie früh sollte ich eine Schulanfangskerze bestellen?",
+         "Am besten zwei bis drei Wochen vor der Einschulung. Es ist knapp? Fragt trotzdem – wir sagen euch ehrlich, ob es klappt."),
+        ("Was kostet eine Schulanfangskerze?",
+         "Das hängt von Größe und Gestaltung ab. Schreibt uns eure Wünsche, ihr bekommt vorab ein unverbindliches Angebot."),
+        ("Was kommt auf die Kerze?",
+         "Der Name eures Kindes und das Datum der Einschulung, dazu zum Beispiel ABC und Schultüten wie bei unserem Beispiel. Andere Motive besprechen wir gern mit euch."),
+    ],
+    wa="Hallo Monika und Armin, ich interessiere mich für eine Kerze zum Schulanfang.\n\nName des Kindes:\nDatum der Einschulung:\nLieblingsfarben:",
+    cta_title="Schulanfangskerze anfragen",
+))
+PAGES.append(dict(
+    slug="dekokerzen", key="deko", name="Deko- & Formkerzen",
+    title="Deko-Kerzen & Formkerzen aus Balingen | Kerzenküche",
+    desc="Handgegossene Formkerzen, Kugel- und Schichtkerzen, Windlichter mit gepressten Blüten und Duftwachs – aus der Kerzenküche in Balingen-Dürrwangen.",
+    eyebrow="Deko &amp; Form",
+    h1="Deko-Kerzen &amp; <em>Formkerzen.</em>",
+    intro="Nicht jede Kerze braucht einen Anlass. Neben den persönlichen Kerzen gießen wir Formkerzen, Kugeln, Schichtkerzen und Windlichter – für den eigenen Tisch oder zum Verschenken.",
+    img=("/galerie/bilder/formkerzen-creme-gedreht.jpg", 1600, 1600, "Formkerzen in Creme – gedreht, geflochten, gewellt"),
+    options=[
+        ("Formkerzen", "Gedreht, geflochten, gewellt oder als Spirale."),
+        ("Kugeln, Pyramide &amp; Sechseck", "Klare Formen, einzeln oder als kleine Gruppe."),
+        ("Schichtkerzen", "Mehrere Farben übereinander gegossen, zum Beispiel Türkis und Grün."),
+        ("Perlenkerzen", "Mit Perlenstruktur, zum Beispiel in Rot, Weiß und Anthrazit."),
+        ("Windlichter", "Aus Wachs, mit gepressten Blüten, die im Kerzenschein leuchten."),
+        ("Duftwachs", "Melts und Würfel für die Duftlampe."),
+    ],
+    note="Deko-Kerzen gibt es so, wie sie sind – ohne Namen und Datum. Ihr sucht etwas Persönliches? Dann schaut bei unseren Kerzen zu Taufe, Hochzeit oder Geburtstag.",
+    faq=[
+        ("Kann ich die Deko-Kerzen direkt kaufen?",
+         "Ja – in unserem kleinen Laden in Balingen-Dürrwangen (Besuch nach Absprache) und an unserem Marktstand. Einen Online-Shop haben wir nicht."),
+        ("Welche Farben gibt es?",
+         "Das wechselt. In der Galerie seht ihr, was schon entstanden ist – zum Beispiel Creme, Pink, Petrol und Blau-Weiß. Fragt einfach, was gerade da ist."),
+        ("Was kosten die Deko-Kerzen?",
+         "Das hängt von Größe und Form ab. Schreibt uns, welche Kerze euch gefällt – wir nennen euch den Preis."),
+    ],
+    wa="Hallo Monika und Armin, ich interessiere mich für eure Deko-Kerzen.\n\nWelche Kerze:\nFarbe:\nBis wann:",
+    cta_title="Deko-Kerze anfragen",
+))
+
 for p in PAGES:
     opts = "\n".join(f"                    <li><strong>{t}</strong><span>{d}</span></li>" for t, d in p["options"])
     src, w, h, alt = p["img"]
@@ -1290,10 +1347,10 @@ if RATGEBER_AKTIV:
 # ==========================================================================
 
 urls = [("/", "1.0"), ("/taufkerzen/", "0.9"), ("/kommunion-konfirmation/", "0.9"), ("/hochzeitskerzen/", "0.9"),
-        ("/trauerkerzen/", "0.9"), ("/geburtstagskerzen/", "0.9"), ("/galerie/", "0.8"),
+        ("/trauerkerzen/", "0.9"), ("/geburtstagskerzen/", "0.9"), ("/schulanfangskerzen/", "0.8"), ("/dekokerzen/", "0.8"), ("/galerie/", "0.8"),
         ("/impressum/", "0.2"), ("/datenschutz/", "0.2"), ("/widerruf/", "0.2")]
 SEITEN_KEY = {"/taufkerzen/": "taufe", "/kommunion-konfirmation/": "kommunion", "/hochzeitskerzen/": "hochzeit",
-              "/trauerkerzen/": "trauer", "/geburtstagskerzen/": "geburtstag", "/galerie/": "alle"}
+              "/trauerkerzen/": "trauer", "/geburtstagskerzen/": "geburtstag", "/schulanfangskerzen/": "schule", "/dekokerzen/": "deko", "/galerie/": "alle"}
 if RATGEBER_AKTIV:
     urls.insert(7, ("/ratgeber/taufsprueche/", "0.7"))
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
