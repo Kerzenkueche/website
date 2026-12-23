@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as b
 
 PRE = ""            # für einen Entwurf in einem Unterordner: z. B. "/_entwurf"
-V = "4"             # bei Änderungen an design.css oder anfrage.js erhöhen
+V = "5"             # bei Änderungen an design.css oder anfrage.js erhöhen
 
 FAQ = [
     ("Was kostet eine personalisierte Kerze?",
@@ -290,7 +290,7 @@ def titelbild(name, erstes):
 for slug, wahl in UNTER.items():
     h = lesen(f"{slug}/index.html")
     bilder, ohne = TITEL[slug]
-    h = ersetze(r'<div class="media">.*?</div>', f'<div class="media{" zwei" if len(bilder) > 1 else ""}{" quadrat" if slug == "taufkerzen" else ""}">' + "".join(titelbild(n, i == 0) for i, n in enumerate(bilder)) + "</div>", h)
+    h = ersetze(r'<div class="media">.*?</div>', f'<div class="media{" zwei" if len(bilder) > 1 else ""}{" quadrat" if slug == "taufkerzen" else ""}{" gleich" if slug in ("dekokerzen", "geburtstagskerzen") else ""}">' + "".join(titelbild(n, i == 0) for i, n in enumerate(bilder)) + "</div>", h)
     key = re.search(r'data-galerie="([^"]*)"', h)[1]
     if ohne is None:   # zu wenige weitere Kerzen: alle stehen schon oben, kein eigener Beispiel-Abschnitt
         h = ersetze(r'\s*<section id="beispiele".*?</section>', "", h)
