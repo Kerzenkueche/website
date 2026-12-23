@@ -31,6 +31,9 @@ def wa(text):
 
 def head(title, desc, path, schema=None, noindex=False):
     url = BASE + path
+    # Vorschaubild für geteilte Links (WhatsApp usw.), erzeugt von vorschaubilder.py
+    _v = "design/vorschau/" + (path.strip("/").replace("/", "-") or "start") + ".jpg"
+    ogbild = f"{BASE}/{_v}" if os.path.exists(os.path.join(ROOT, _v)) else f"{BASE}/og-image.jpg"
     schemas = ""
     for s in (schema or []):
         schemas += '\n    <script type="application/ld+json">\n' + json.dumps(s, ensure_ascii=False, indent=2) + "\n    </script>"
@@ -50,7 +53,7 @@ def head(title, desc, path, schema=None, noindex=False):
     <meta property="og:title" content="{escape(title)}">
     <meta property="og:description" content="{escape(desc)}">
     <meta property="og:url" content="{url}">
-    <meta property="og:image" content="{BASE}/og-image.jpg">
+    <meta property="og:image" content="{ogbild}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
