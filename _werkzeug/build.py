@@ -55,7 +55,7 @@ def head(title, desc, path, schema=None, noindex=False):
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/style.css?v=20">
+    <link rel="stylesheet" href="/css/style.css?v=21">
     <script>document.documentElement.classList.add('js');</script>{schemas}
 </head>
 <body>
@@ -219,7 +219,7 @@ def footer(gallery=False):
         </div>
     </footer>
 {gal}
-    <script src="/js/main.js?v=12"></script>
+    <script src="/js/main.js?v=13"></script>
 </body>
 </html>
 """
@@ -340,16 +340,17 @@ def write(rel, content):
 # start/ende im Format JJJJ-MM-TT; ohne Datum erscheint "Termin folgt".
 # Vergangene Termine blendet js/main.js automatisch aus.
 # ==========================================================================
+# Beispiel:
+#   dict(name="Christkindlesmarkt Balingen", start="2026-11-28", ende="2026-11-29", zeit="Sa &amp; So, 11–20 Uhr",
+#        ort="Kirchplatz, 72336 Balingen"),
 TERMINE = [
-    dict(name="ALB-GOLD Adventsmarkt", start="2026-11-07", ende="2026-11-08", zeit="Sa &amp; So, 11–18 Uhr",
-         ort="ALB-GOLD Kundenzentrum, Klaus-Freidler-Straße 1, 72818 Trochtelfingen"),
-    dict(name="Christkindlesmarkt Balingen", start="2026-11-28", ende="2026-11-29", zeit="Sa &amp; So, 11–20 Uhr",
-         ort="Kirchplatz, 72336 Balingen"),
-    dict(name="Nikolausmarkt Heselwangen", start="2026-12-06", ende="2026-12-06", zeit="",
-         ort="Gemeindehaus Heselwangen, Bürgermeister-Jetter-Straße 7, 72336 Balingen"),
-    dict(name="Christbaummarkt Frommern", start="2026-12-12", ende="2026-12-12", zeit="",
-         ort="Hindenburgplatz, 72336 Balingen-Frommern"),
 ]
+
+# Festtagsgrüße: js/main.js entfernt Karten nach data-ende und Überschriften nach data-bis,
+# ab data-ab erscheint wieder die normale Überschrift. Nächstes Jahr nur Daten/Texte anpassen.
+DANK_BIS = "2027-01-31"
+WEIHNACHTEN_BIS = "2026-12-27"
+NEUJAHR_BIS = "2027-01-01"
 MONATE = ["Jan", "Feb", "März", "Apr", "Mai", "Juni", "Juli", "Aug", "Sept", "Okt", "Nov", "Dez"]
 
 
@@ -392,6 +393,63 @@ def termine_html():
                         </div>
                     </li>""")
     return "\n".join(items)
+
+
+def kerze(x, y, h, w=26):
+    """Eine gezeichnete Kerze mit Flamme für die Weihnachtskarte (y = Oberkante, h = Höhe)."""
+    m = x + w / 2
+    return (f'<rect class="k-wachs" x="{x}" y="{y}" width="{w}" height="{h}" rx="4"/>'
+            f'<path class="k-docht" d="M{m} {y}v-7"/>'
+            f'<g class="k-flamme"><path d="M{m} {y - 34}c7 10 9 15 9 20a9 9 0 01-18 0c0-5 2-10 9-20z"/>'
+            f'<path class="k-kern" d="M{m} {y - 21}c3 5 4 7 4 9a4 4 0 01-8 0c0-2 1-4 4-9z"/></g>')
+
+
+KERZEN = ('<svg class="fest-kerzen" viewBox="0 0 170 170" aria-hidden="true">'
+          + kerze(16, 92, 62) + kerze(54, 54, 100) + kerze(92, 76, 78) + kerze(130, 108, 46)
+          + '<path class="k-boden" d="M4 155h162"/></svg>')
+
+
+def gruss_html():
+    return f"""                    <li class="termin termin--fest" data-ende="{WEIHNACHTEN_BIS}">
+                        <div class="termin-datum"><span class="termin-tag">24.–26.</span><span class="termin-monat">Dez 2026</span></div>
+                        <div class="termin-info">
+                            <h3>Frohe Weihnachten!</h3>
+                            <p>Wir wünschen euch und euren Familien ein gemütliches Fest, Zeit füreinander und viele ruhige Momente bei Kerzenschein.</p>
+                            <span class="fest-gruss">Monika &amp; Armin</span>
+                        </div>
+                        {KERZEN}
+                    </li>
+                    <li class="termin" data-ende="{NEUJAHR_BIS}">
+                        <div class="termin-datum"><span class="termin-tag">31.</span><span class="termin-monat">Dez 2026</span></div>
+                        <div class="termin-info">
+                            <h3>Guten Rutsch!</h3>
+                            <p>Kommt gut ins neue Jahr. Wir wünschen euch Gesundheit, Glück und viele Anlässe, eine Kerze anzuzünden.</p>
+                        </div>
+                    </li>"""
+
+
+# Video und Fotos vom Marktstand (Weihnachtsmärkte 2026)
+MARKT = """    <div class="markt">
+      <figure class="film"><video id="markt-film" src="/galerie/markt/marktstand.mp4" poster="/galerie/markt/marktstand-poster.jpg" muted loop playsinline preload="none" aria-label="Schwenk über unseren Marktstand"></video><button type="button" id="film-knopf" aria-label="Video abspielen">▶</button></figure>
+      <figure><img src="/galerie/markt/marktstand-kerzen.jpg" alt="Bienenwachskerzen, Tannenbaumkerzen und verzierte Weihnachtskerzen am Stand" loading="lazy"></figure>
+      <figure><img src="/galerie/markt/marktstand-duftwachs.jpg" alt="Duftwachs, Duftlampen und Windlichter am Stand" loading="lazy"></figure>
+    </div>
+"""
+
+
+def folgt_html():
+    """Bleibt stehen, solange keine Märkte eingetragen sind – so führt der Menüpunkt „Termine“ nie ins Leere."""
+    if TERMINE:
+        return ""
+    return """
+                    <li class="termin">
+                        <div class="termin-datum"><span class="termin-tag">2027</span><span class="termin-monat">folgt</span></div>
+                        <div class="termin-info">
+                            <h3>Die nächsten Märkte</h3>
+                            <p>Sobald unsere neuen Termine feststehen, findet ihr sie hier. Bis dahin: Besucht uns nach Absprache im Laden.</p>
+                            <a href="#kontakt" class="link-arrow">Besuch vereinbaren</a>
+                        </div>
+                    </li>"""
 
 
 # ==========================================================================
@@ -511,13 +569,19 @@ index = head(
 
         <section id="termine" class="section section--tight bg-paper termine-section">
             <div class="container">
-                <div class="section-head reveal">
+                <div class="section-head reveal" data-bis="{DANK_BIS}">
+                    <span class="eyebrow">Weihnachtsmärkte 2026</span>
+                    <h2 class="title">Danke für die schöne Zeit!</h2>
+                    <p class="muted text-light">Was für eine Resonanz! Danke an alle, die uns in Trochtelfingen, Balingen, Heselwangen und Frommern am Stand besucht haben – für die netten Gespräche, eure lieben Worte und jede Kerze, die mit euch nach Hause durfte.</p>
+                </div>
+                <div class="section-head reveal" data-ab="{DANK_BIS}" hidden>
                     <span class="eyebrow">Termine</span>
                     <h2 class="title">Hier trefft ihr uns.</h2>
                     <p class="muted text-light">Schaut an unserem Stand vorbei – dort könnt ihr unsere Kerzen in die Hand nehmen und eure Wunschkerze direkt mit uns besprechen.</p>
                 </div>
-                <ul class="termine reveal">
-{termine_html()}
+{MARKT}                <ul class="termine reveal">
+{gruss_html()}
+{termine_html()}{folgt_html()}
                 </ul>
             </div>
         </section>

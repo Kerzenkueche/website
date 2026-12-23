@@ -41,8 +41,37 @@
         var d = new Date(t.getAttribute('data-ende') + 'T23:59:59');
         if (d < heute) t.remove();
     });
+    // Überschriften: bis data-bis (einschließlich) der Dank, danach die normale mit data-ab
+    document.querySelectorAll('[data-bis]').forEach(function (el) {
+        if (new Date(el.getAttribute('data-bis') + 'T23:59:59') < heute) el.remove();
+    });
+    document.querySelectorAll('[data-ab]').forEach(function (el) {
+        if (new Date(el.getAttribute('data-ab') + 'T23:59:59') < heute) el.hidden = false;
+    });
     var terminSection = document.getElementById('termine');
     if (terminSection && !terminSection.querySelector('.termin')) terminSection.hidden = true;
+
+    // ---------- Marktfilm: läuft ohne Ton nur, wenn er im Bild ist, und lässt sich anhalten ----------
+    var film = document.getElementById('markt-film'), filmKnopf = document.getElementById('film-knopf');
+    if (film && filmKnopf) {
+        var gestoppt = !!window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var zeigen = function () {
+            filmKnopf.textContent = film.paused ? '▶' : '❚❚';
+            filmKnopf.setAttribute('aria-label', film.paused ? 'Video abspielen' : 'Video anhalten');
+        };
+        var starten = function () { var p = film.play(); if (p && p.catch) p.catch(function () {}); };
+        film.addEventListener('play', zeigen);
+        film.addEventListener('pause', zeigen);
+        filmKnopf.addEventListener('click', function () {
+            gestoppt = !film.paused;
+            if (film.paused) starten(); else film.pause();
+        });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (e) {
+                if (!e[0].isIntersecting) film.pause(); else if (!gestoppt) starten();
+            }, { threshold: 0.3 }).observe(film);
+        }
+    }
 
     // ---------- Schwebender WhatsApp-Button ----------
     // Übernimmt die vorausgefüllte Nachricht aus dem Kontaktbereich der jeweiligen Seite.
