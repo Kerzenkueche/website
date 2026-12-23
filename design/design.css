@@ -376,3 +376,16 @@ p, li, dd, .faq summary { text-wrap: pretty; }
 
 /* Zwei ähnlich geformte Fotos: gleich breit, damit keines abgeschnitten wirkt */
 .media.zwei.gleich { grid-template-columns: 1fr 1fr; aspect-ratio: 1.6; gap: 1rem; }
+
+/* Kontakt: rechts nur Anruf und Adresse, alles andere steht im Formular */
+.besuch { align-self: end; color: rgba(251,243,228,.82); border-left: 1px solid rgba(251,243,228,.16); padding: .25rem 0 .25rem clamp(1.25rem, 3vw, 2.5rem); max-width: 24rem; }
+.besuch h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; color: var(--creme); margin: 0 0 1.1rem; }
+.besuch p { margin: 0 0 .9rem; line-height: 1.6; }
+.besuch strong { font-family: var(--serif); font-weight: 500; font-size: 1.1rem; color: var(--creme); }
+.besuch .b-hinweis { font-size: .92rem; color: rgba(251,243,228,.62); }
+.besuch a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; color: var(--creme); text-decoration: none; }
+.besuch a svg { width: 1.25rem; height: 1.25rem; color: var(--glut); flex: none; }
+.besuch .b-tel { font-size: 1.35rem; font-weight: 500; margin-bottom: 1rem; }
+.besuch .b-route span { border-bottom: 1px solid rgba(251,243,228,.45); }
+.besuch a:hover span { border-bottom: 1px solid var(--glut); }
+@media (max-width: 899px) { .besuch { border-left: 0; border-top: 1px solid rgba(251,243,228,.16); padding: 2rem 0 0; margin-top: 2.5rem; max-width: none; } }

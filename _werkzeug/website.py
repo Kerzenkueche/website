@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as b
 
 PRE = ""            # für einen Entwurf in einem Unterordner: z. B. "/_entwurf"
-V = "5"             # bei Änderungen an design.css oder anfrage.js erhöhen
+V = "6"             # bei Änderungen an design.css oder anfrage.js erhöhen
 
 FAQ = [
     ("Was kostet eine personalisierte Kerze?",
@@ -221,7 +221,15 @@ def ersetze(muster, neu, html):
 
 def mit_anfrage(h, wahl, titel, text):
     """Setzt das Anfrageformular in den Kontaktbereich am Seitenende."""
-    return ersetze(r'<div class="contact-intro reveal">.*?</div>\s*(?=<ul class="contact-cards)', anfrage(wahl, titel, text) + "\n", h)
+    h = ersetze(r'<div class="contact-intro reveal">.*?</div>\s*(?=<ul class="contact-cards)', anfrage(wahl, titel, text) + "\n", h)
+    # Neben dem Formular nur noch, was dort nicht steht: anrufen und vorbeikommen
+    return ersetze(r'<ul class="contact-cards.*?</ul>', f"""<div class="besuch">
+                    <h3>Lieber anrufen oder vorbeikommen?</h3>
+                    <a class="b-tel" href="tel:{b.TEL_LINK}">{b.ICON_PHONE}<span>{b.TEL_DISPLAY}</span></a>
+                    <p><strong>Kerzenküche</strong><br>Armin und Monika Gogoll<br>Hebsackstr. 3<br>72336 Balingen-Dürrwangen</p>
+                    <p class="b-hinweis">Besuch und Abholung nach Absprache.</p>
+                    <a class="b-route" href="{b.MAPS}" target="_blank" rel="noopener">{b.ICON_PIN}<span>Route planen</span></a>
+                </div>""", h)
 
 
 auswahl = sorted((g for g in b.GALERIE if kurzname(g) in BEISPIELE), key=lambda g: BEISPIELE.index(kurzname(g)))
