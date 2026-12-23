@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as b
 
 PRE = ""            # für einen Entwurf in einem Unterordner: z. B. "/_entwurf"
-V = "3"             # bei Änderungen an design.css oder anfrage.js erhöhen
+V = "4"             # bei Änderungen an design.css oder anfrage.js erhöhen
 
 FAQ = [
     ("Was kostet eine personalisierte Kerze?",

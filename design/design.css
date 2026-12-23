@@ -367,3 +367,9 @@ p, li, dd, .faq summary { text-wrap: pretty; }
 .wissen ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
 .wissen a { display: inline-block; padding: .8rem 1.25rem; border-radius: 999px; background: #fff; color: var(--primary); text-decoration: none; box-shadow: inset 0 0 0 1px #E2D8CB; }
 .wissen a:hover { box-shadow: inset 0 0 0 1px var(--accent-dark); }
+
+/* Unterseiten-Einstieg ruhiger: helles Creme statt Pfirsich, Lichtschein nur noch angedeutet */
+.hero--page { background: linear-gradient(#FCFAF6, #F5EFE6); }
+.hero--page::before { background: radial-gradient(circle, rgba(244, 205, 150, .38), rgba(244, 205, 150, 0) 68%); }
+.hero--page::after { background: radial-gradient(circle, rgba(250, 232, 205, .45), rgba(250, 232, 205, 0) 68%); }
+.hero--page .media:not(.zwei), .hero--page .media.zwei img { box-shadow: 0 24px 48px -26px rgba(67, 56, 53, .45); }

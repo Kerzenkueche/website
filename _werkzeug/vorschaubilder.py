@@ -48,12 +48,12 @@ def text(d, x, y, zeile, serif, sans, farbe):
 
 
 def bild(name, foto, z1, z2, unter):
-    im = Image.new("RGB", (B, H), (250, 245, 237))
+    im = Image.new("RGB", (B, H), (251, 248, 243))
     # warmer Lichtschein rechts, wie auf der Website
     schein = Image.new("L", (B, H), 0)
-    ImageDraw.Draw(schein).ellipse((560, -120, 1380, 700), fill=150)
+    ImageDraw.Draw(schein).ellipse((560, -120, 1380, 700), fill=95)
     schein = schein.filter(ImageFilter.GaussianBlur(160))
-    im.paste(Image.new("RGB", (B, H), (246, 214, 160)), (0, 0), schein)
+    im.paste(Image.new("RGB", (B, H), (244, 215, 172)), (0, 0), schein)
     # Foto als Karte mit runden Ecken und weichem Schatten
     k = 500
     f = Image.open(os.path.join(ROOT, "galerie", "bilder", foto + ".jpg")).convert("RGB")
@@ -69,7 +69,7 @@ def bild(name, foto, z1, z2, unter):
     x, y = B - k - 70, (H - k) // 2
     schatten = Image.new("L", (B, H), 0)
     ImageDraw.Draw(schatten).rounded_rectangle((x, y + 18, x + k, y + k + 18), 28, fill=110)
-    im.paste((120, 90, 60), (0, 0), schatten.filter(ImageFilter.GaussianBlur(26)))
+    im.paste((110, 98, 92), (0, 0), schatten.filter(ImageFilter.GaussianBlur(26)))
     im.paste(f, (x, y), maske)
     d = ImageDraw.Draw(im)
     gross = 68
