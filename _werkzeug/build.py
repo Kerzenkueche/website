@@ -1347,6 +1347,89 @@ if RATGEBER_AKTIV:
     write("ratgeber/taufsprueche/index.html", ratgeber)
 
 # ==========================================================================
+# Ratgeber Taufkerze (Texte in ratgeber.py)
+# ==========================================================================
+import re
+import ratgeber as R
+RATGEBER_SEITEN = []
+for r in R.RATGEBER:
+    pfad = f"/ratgeber/{r['slug']}/"
+    name, alt = r["bild"]
+    art = {
+        "@context": "https://schema.org", "@type": "Article",
+        "headline": re.sub(r"<[^>]+>", "", r["h1"]), "description": r["desc"],
+        "author": {"@type": "Organization", "name": "Kerzenküche", "url": BASE + "/"},
+        "publisher": {"@id": BASE + "/#kerzenkueche"},
+        "mainEntityOfPage": BASE + pfad,
+        "image": f"{BASE}/galerie/bilder/{name}.jpg",
+        "datePublished": R.STAND, "dateModified": R.STAND, "inLanguage": "de",
+    }
+    kr = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Start", "item": BASE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Taufkerzen", "item": BASE + "/taufkerzen/"},
+        {"@type": "ListItem", "position": 3, "name": r["kurz"], "item": BASE + pfad},
+    ]}
+    quellen = "\n".join(f'                        <li><a href="{u}" target="_blank" rel="noopener nofollow">{escape(t)}</a></li>' for t, u in r["quellen"])
+    seite = head(r["title"], r["desc"], pfad, [art, kr, faq_schema(r["faq"])]) + header("taufkerzen") + f"""
+        <section class="hero hero--page">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Brotkrümelnavigation"><a href="/">Start</a><span>/</span><a href="/taufkerzen/">Taufkerzen</a><span>/</span>{escape(r["kurz"])}</nav>
+                <div class="split">
+                    <div>
+                        <span class="eyebrow">Ratgeber Taufe</span>
+                        <h1 class="display">{r["h1"]}</h1>
+                        <p class="lead">{r["lead"]}</p>
+                        <div class="btn-row">
+                            <a href="#kontakt" class="btn btn--primary">Taufkerze anfragen</a>
+                            <a href="/taufkerzen/" class="btn btn--outline">Unsere Taufkerzen</a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="media quadrat">
+                            <img src="/galerie/bilder/{name}.jpg" width="1600" height="1600" alt="{escape(alt)}" fetchpriority="high">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-paper">
+            <div class="container">
+                <div class="prose ratgeber">
+{r["text"]}
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-sand">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Häufige Fragen</span>
+                    <h2 class="title">Kurz beantwortet.</h2>
+                </div>
+                <div class="faq reveal">
+{faq_html(r["faq"])}
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-paper">
+            <div class="container">
+                <div class="prose ratgeber quellen">
+                    <h2>Quellen und Hinweis</h2>
+                    <p>{R.HINWEIS}</p>
+                    <ul>
+{quellen}
+                    </ul>
+                    <p class="small muted">Stand: {R.STAND_TEXT}. Text: Kerzenküche Balingen.</p>
+                </div>
+            </div>
+        </section>
+""" + contact("Hallo Monika und Armin, ich interessiere mich für eine Taufkerze.\n\nName des Kindes:\nTaufdatum:\nWünsche (Farben, Symbole):", title="Eure Taufkerze anfragen", text="Schickt uns den Namen, das Taufdatum und eure Wünsche. Wir melden uns mit einem Vorschlag.") + footer()
+    write(f"ratgeber/{r['slug']}/index.html", seite)
+    RATGEBER_SEITEN.append(pfad)
+
+# ==========================================================================
 # Sitemap
 # ==========================================================================
 
@@ -1357,6 +1440,8 @@ SEITEN_KEY = {"/taufkerzen/": "taufe", "/kommunion-konfirmation/": "kommunion", 
               "/trauerkerzen/": "trauer", "/geburtstagskerzen/": "geburtstag", "/schulanfangskerzen/": "schule", "/dekokerzen/": "deko", "/galerie/": "alle"}
 if RATGEBER_AKTIV:
     urls.insert(7, ("/ratgeber/taufsprueche/", "0.7"))
+for _p in RATGEBER_SEITEN:
+    urls.insert(-3, (_p, "0.7"))
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u, prio in urls:
     sm += f"  <url>\n    <loc>{BASE}{u}</loc>\n    <lastmod>2026-10-08</lastmod>\n    <priority>{prio}</priority>\n"

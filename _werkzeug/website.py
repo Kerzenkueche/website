@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as b
 
 PRE = ""            # für einen Entwurf in einem Unterordner: z. B. "/_entwurf"
-V = "2"             # bei Änderungen an design.css oder anfrage.js erhöhen
+V = "3"             # bei Änderungen an design.css oder anfrage.js erhöhen
 
 FAQ = [
     ("Was kostet eine personalisierte Kerze?",
@@ -235,7 +235,7 @@ def fertig(html, js=f'<script src="/design/anfrage.js?v={V}"></script>'):
         html = html.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n    <link rel="canonical"', 1)
     if "/design/design.css" not in html:
         html = html.replace("    <script>document", f'    <link rel="stylesheet" href="/design/design.css?v={V}">\n    <script>document', 1)
-    seiten = "galerie|impressum|datenschutz|widerruf|" + "|".join(s for s, _ in b.ANLAESSE)
+    seiten = "galerie|impressum|datenschutz|widerruf|ratgeber|" + "|".join(s for s, _ in b.ANLAESSE)
     html = re.sub(rf'href="/((?:{seiten})/[^"]*|#[^"]*|)"', lambda m: f'href="{PRE}/{m[1]}"', html)
     html = ersetze(r'class="nav-cta">Kontakt</a>', 'class="nav-cta">Kerze anfragen</a>', html)
     html = ersetze(r'class="btn btn--primary">Kontakt &amp; Anfrage</a>', 'class="btn btn--primary">Kerze anfragen</a>', html)
@@ -318,6 +318,17 @@ for slug, wahl in UNTER.items():
     if slug == "dekokerzen":
         h = h.replace("Was wir für euch gestalten.", "Was es bei uns gibt.")
     b.write(f"{slug}/index.html", fertig(h))
+for pfad in b.RATGEBER_SEITEN:
+    rel = pfad.strip("/") + "/index.html"
+    h = lesen(rel)
+    titel = re.search(r'<div class="contact-intro reveal">.*?<h2>(.*?)</h2>\s*<p class="lead">(.*?)</p>', h, re.S)
+    b.write(rel, fertig(mit_anfrage(h, ["Taufe"], titel[1], titel[2])))
+# Taufseite: Hinweis auf die Ratgeber vor den häufigen Fragen
+h = lesen("taufkerzen/index.html")
+links = "".join(f'<li><a href="/ratgeber/{r["slug"]}/">{r["kurz"]}</a></li>' for r in b.R.RATGEBER)
+h = h.replace('<section id="kontakt"', f'<section class="wissen"><div class="innen"><h2>Gut zu wissen rund um die Taufkerze</h2><ul>{links}</ul></div></section>\n        <section id="kontakt"', 1)
+assert "wissen" in h
+b.write("taufkerzen/index.html", h)
 for rel in ("galerie/index.html", "impressum/index.html", "datenschutz/index.html", "widerruf/index.html", "404.html"):
     h = lesen(rel)
     if rel.startswith("impressum"):
