@@ -21,6 +21,7 @@
     <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css?v=21">
+    <link rel="stylesheet" href="/design/design.css?v=1">
     <script>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json">
 {
@@ -181,7 +182,7 @@
                     <li><a href="/#termine">Termine</a></li>
                 </ul>
 
-                <a href="#kontakt" class="nav-cta">Kontakt</a>
+                <a href="#kontakt" class="nav-cta">Kerze anfragen</a>
 
                 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
                     <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
@@ -203,7 +204,7 @@
                     <li><a href="/#termine">Termine</a></li>
                     <li><a href="/#sammelstellen">Sammelstellen</a></li>
                 </ul>
-                <a href="#kontakt" class="btn btn--primary">Kontakt &amp; Anfrage</a>
+                <a href="#kontakt" class="btn btn--primary">Kerze anfragen</a>
             </div>
         </div>
     </header>
@@ -219,14 +220,12 @@
                         <h1 class="display">Taufkerzen mit <em>Namen &amp; Datum.</em></h1>
                         <p class="lead">Die Taufkerze begleitet ein ganzes Leben – zur Erstkommunion oder Konfirmation, zur Hochzeit und an jedem Tauftag. Deshalb gestalten wir jede Taufkerze einzeln, genau für euer Kind.</p>
                         <div class="btn-row">
-                            <a href="https://wa.me/491741941927?text=Hallo%20Monika%20und%20Armin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Taufkerze.%0A%0AName%20des%20Kindes%3A%0ATauftermin%3A%0AWunschfarben/Symbole%3A" class="btn btn--primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 01-2.4-1.5 9 9 0 01-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 00-.8.4 3.4 3.4 0 00-1 2.5 5.9 5.9 0 001.2 3.1 13.5 13.5 0 005.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 002.1-1.4 2.5 2.5 0 00.2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 01-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zm0-21.6A11.8 11.8 0 001.9 18l-1.7 6 6.2-1.6A11.8 11.8 0 1012 .2z"/></svg><span>Jetzt anfragen</span></a>
+                            <a href="#kontakt" class="btn btn--primary">Jetzt anfragen</a>
                             <a href="#beispiele" class="btn btn--outline">Beispiele ansehen</a>
                         </div>
                     </div>
                     <div>
-                        <div class="media">
-                            <img src="/galerie/bilder/taufkerzen-blau-kreuz-lebensbaum.jpg" width="1600" height="1600" alt="Persönlich gestaltete Taufkerzen aus der Kerzenküche Balingen" fetchpriority="high">
-                        </div>
+                        <div class="media quadrat"><img src="/galerie/bilder/taufkerzen-blau-kreuz-lebensbaum.jpg" width="1600" height="1600" alt="Taufkerzen in Blau mit Kreuz, Lebensbaum und Fisch" fetchpriority="high"></div>
                     </div>
                 </div>
             </div>
@@ -247,9 +246,14 @@
                     <li><strong>Band &amp; Spitze</strong><span>Ein Zierband oder eine Spitzenborte rund um die Kerze.</span></li>
                     <li><strong>Material</strong><span>Wir beraten euch, welches Wachs zu eurer Kerze passt.</span></li>
                 </ul>
-                <div class="note reveal"><p class="muted">Die Taufkerze wird bei der Taufe traditionell an der Osterkerze entzündet. Viele Familien zünden sie später an jedem Tauftag wieder an – eine schöne Erinnerung.</p></div>
+                
             </div>
         </section>
+        <section class="moment">
+            <img src="/design/stimmung/taufe.jpg" width="1600" height="1067" alt="Ein Baby wird über dem Taufbecken getauft" loading="lazy">
+            <div><p>Die Taufkerze wird bei der Taufe traditionell an der Osterkerze entzündet. Viele Familien zünden sie später an jedem Tauftag wieder an – eine schöne Erinnerung.</p><a class="knopf" href="#kontakt">Jetzt anfragen</a></div>
+        </section>
+
 
         <section id="beispiele" class="section bg-sand">
             <div class="container">
@@ -257,7 +261,7 @@
                     <span class="eyebrow">Beispiele</span>
                     <h2 class="title">Frisch aus der Kerzenküche.</h2>
                 </div>
-                <div class="gallery" data-galerie="taufe" data-limit="6"><figure style="margin:0"><button type="button" class="gallery-item" aria-label="Bild vergrößern: Taufkerze mit blauem Lebensbaum und Taube"><img src="/galerie/bilder/thumbs/taufkerze-lebensbaum-blau.jpg" alt="Taufkerze mit blauem Lebensbaum und Taube" loading="lazy" decoding="async"></button><figcaption class="gallery-caption"><span class="gallery-cat">Taufe</span><span class="gallery-name">Lebensbaum in Blau</span></figcaption></figure><figure style="margin:0"><button type="button" class="gallery-item" aria-label="Bild vergrößern: Taufkerze mit blauen Rosen, Sonne, Lebensbaum und Fischen"><img src="/galerie/bilder/thumbs/taufkerze-blaue-rosen-sonne-fische.jpg" alt="Taufkerze mit blauen Rosen, Sonne, Lebensbaum und Fischen" loading="lazy" decoding="async"></button><figcaption class="gallery-caption"><span class="gallery-cat">Taufe</span><span class="gallery-name">Blaue Rosen &amp; Sonne</span></figcaption></figure><figure style="margin:0"><button type="button" class="gallery-item" aria-label="Bild vergrößern: Taufkerze in Rosa mit Kreuz, Herz, Schmetterling und Blüten"><img src="/galerie/bilder/thumbs/taufkerze-rosa-herz-schmetterling.jpg" alt="Taufkerze in Rosa mit Kreuz, Herz, Schmetterling und Blüten" loading="lazy" decoding="async"></button><figcaption class="gallery-caption"><span class="gallery-cat">Taufe</span><span class="gallery-name">Rosa Herz &amp; Schmetterling</span></figcaption></figure><figure style="margin:0"><button type="button" class="gallery-item" aria-label="Bild vergrößern: Taufkerzen in Blau mit Kreuz, Lebensbaum und Fisch"><img src="/galerie/bilder/thumbs/taufkerzen-blau-kreuz-lebensbaum.jpg" alt="Taufkerzen in Blau mit Kreuz, Lebensbaum und Fisch" loading="lazy" decoding="async"></button><figcaption class="gallery-caption"><span class="gallery-cat">Taufe</span><span class="gallery-name">Kreuz &amp; Lebensbaum</span></figcaption></figure><figure style="margin:0"><button type="button" class="gallery-item" aria-label="Bild vergrößern: Taufkerzen in Rosa mit Kreuz, Herz und Engel"><img src="/galerie/bilder/thumbs/taufkerzen-rosa-maedchen.jpg" alt="Taufkerzen in Rosa mit Kreuz, Herz und Engel" loading="lazy" decoding="async"></button><figcaption class="gallery-caption"><span class="gallery-cat">Taufe</span><span class="gallery-name">Rosa mit Herz &amp; Engel</span></figcaption></figure></div>
+                <div class="gallery" data-galerie="taufe" data-limit="6"><figure style="margin:0"><button type="button" class="gallery-item" aria-label="Bild vergrößern: Taufkerze mit blauen Rosen, Sonne, Lebensbaum und Fischen"><img src="/galerie/bilder/thumbs/taufkerze-blaue-rosen-sonne-fische.jpg" alt="Taufkerze mit blauen Rosen, Sonne, Lebensbaum und Fischen" loading="lazy" decoding="async"></button><figcaption class="gallery-caption"><span class="gallery-cat">Taufe</span><span class="gallery-name">Blaue Rosen &amp; Sonne</span></figcaption></figure><figure style="margin:0"><button type="button" class="gallery-item" aria-label="Bild vergrößern: Taufkerze in Rosa mit Kreuz, Herz, Schmetterling und Blüten"><img src="/galerie/bilder/thumbs/taufkerze-rosa-herz-schmetterling.jpg" alt="Taufkerze in Rosa mit Kreuz, Herz, Schmetterling und Blüten" loading="lazy" decoding="async"></button><figcaption class="gallery-caption"><span class="gallery-cat">Taufe</span><span class="gallery-name">Rosa Herz &amp; Schmetterling</span></figcaption></figure><figure style="margin:0"><button type="button" class="gallery-item" aria-label="Bild vergrößern: Taufkerzen in Rosa mit Kreuz, Herz und Engel"><img src="/galerie/bilder/thumbs/taufkerzen-rosa-maedchen.jpg" alt="Taufkerzen in Rosa mit Kreuz, Herz und Engel" loading="lazy" decoding="async"></button><figcaption class="gallery-caption"><span class="gallery-cat">Taufe</span><span class="gallery-name">Rosa mit Herz &amp; Engel</span></figcaption></figure></div>
                 <p class="center" style="margin-top:2.5rem"><a href="/galerie/#taufe" class="link-arrow">Alle Bilder in der Galerie</a></p>
             </div>
         </section>
@@ -266,27 +270,15 @@
             <div class="container">
                 <div class="section-head reveal">
                     <span class="eyebrow">So einfach geht's</span>
-                    <h2 class="title">So entsteht eure Kerze.</h2>
+                    <h2 class="title">So kommt ihr zu eurer Kerze.</h2>
                 </div>
                 <div class="reveal">
-                <ol class="steps">
-                    <li>
-                        <h3>Anfrage</h3>
-                        <p>Schreibt uns per WhatsApp oder E-Mail: Anlass, Termin, Namen und eure Ideen. Gerne mit Fotos von Einladung, Deko oder Lieblingsmotiv.</p>
-                    </li>
-                    <li>
-                        <h3>Entwurf</h3>
-                        <p>Wir besprechen mit euch Form, Farben, Schrift und Motiv – und nennen euch den Preis. Unverbindlich.</p>
-                    </li>
-                    <li>
-                        <h3>Handarbeit</h3>
-                        <p>Wir gießen und verzieren eure Kerze in Ruhe von Hand – jede ein Unikat.</p>
-                    </li>
-                    <li>
-                        <h3>Abholung</h3>
-                        <p>Ihr holt eure Kerze in unserem kleinen Laden in Balingen-Dürrwangen ab – Termin nach Absprache. Versand auf Anfrage.</p>
-                    </li>
-                </ol>
+                    <ol class="weg">
+      <li><h3>Wünsche schicken</h3><p>Per WhatsApp oder E-Mail: Anlass, Namen, Datum. Gerne mit Fotos, die euch gefallen.</p></li>
+      <li><h3>Gemeinsam festlegen</h3><p>Wir besprechen Form, Farben und Motiv und nennen euch den Preis.</p></li>
+      <li><h3>Abholen und anzünden</h3><p>In unserem kleinen Laden in Balingen-Dürrwangen, nach Absprache. Versand auf Anfrage.</p></li>
+    </ol>
+
                 </div>
             </div>
         </section>
@@ -320,14 +312,21 @@
 
         <section id="kontakt" class="section bg-dark contact">
             <div class="container contact-grid">
-                <div class="contact-intro reveal">
-                    <span class="eyebrow">Kontakt</span>
-                    <h2>Eure Taufkerze anfragen</h2>
-                    <p class="lead">Wir beraten euch persönlich – damit eure Kerze genau so wird, wie ihr sie euch vorstellt.</p>
-                    <a href="https://wa.me/491741941927?text=Hallo%20Monika%20und%20Armin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Taufkerze.%0A%0AName%20des%20Kindes%3A%0ATauftermin%3A%0AWunschfarben/Symbole%3A" class="btn btn--light" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 01-2.4-1.5 9 9 0 01-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 00-.8.4 3.4 3.4 0 00-1 2.5 5.9 5.9 0 001.2 3.1 13.5 13.5 0 005.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 002.1-1.4 2.5 2.5 0 00.2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 01-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zm0-21.6A11.8 11.8 0 001.9 18l-1.7 6 6.2-1.6A11.8 11.8 0 1012 .2z"/></svg><span>Per WhatsApp anfragen</span></a>
-                    <p class="contact-tip">Am schnellsten geht's per WhatsApp – wir freuen uns auf eure Nachricht.</p>
-                </div>
-                <ul class="contact-cards reveal">
+                <form class="anfrage" autocomplete="off" data-anlass="Taufe">
+      <h2>Eure Taufkerze anfragen</h2><p>Wir beraten euch persönlich – damit eure Kerze genau so wird, wie ihr sie euch vorstellt.</p>
+      <fieldset hidden><legend>Wofür ist die Kerze?</legend><div class="wahl"><button type="button" data-w="Taufe" aria-pressed="false">Taufe</button></div></fieldset>
+      <div class="felder">
+        <label><span class="l-name">Name auf der Kerze</span><input name="name" maxlength="60"></label>
+        <label><span class="l-datum">Datum</span><input name="datum" maxlength="40"></label>
+      </div>
+      <label><span>Was wünscht ihr euch?</span><textarea name="wunsch" rows="3" maxlength="600" placeholder="Farben, Symbole, Größe – oder einfach: Beratet uns"></textarea></label>
+      <div class="senden">
+        <a class="knopf a-wa" target="_blank" rel="noopener" href="https://wa.me/491741941927?text=Hallo%20Monika%20und%20Armin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20personalisierte%20Kerze."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 01-2.4-1.5 9 9 0 01-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 00-.8.4 3.4 3.4 0 00-1 2.5 5.9 5.9 0 001.2 3.1 13.5 13.5 0 005.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 002.1-1.4 2.5 2.5 0 00.2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 01-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zm0-21.6A11.8 11.8 0 001.9 18l-1.7 6 6.2-1.6A11.8 11.8 0 1012 .2z"/></svg><span>Per WhatsApp anfragen</span></a>
+        <a class="a-mail" href="mailto:monikagogoll@gmx.de?subject=Anfrage%20personalisierte%20Kerze&amp;body=Hallo%20Monika%20und%20Armin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20personalisierte%20Kerze.">oder per E-Mail</a>
+      </div>
+      <p class="klein">Unverbindlich. Eure Nachricht öffnet sich fertig ausgefüllt, ihr schickt sie selbst ab. Fotos könnt ihr dort anhängen.</p>
+    </form>
+<ul class="contact-cards reveal">
                     <li>
                         <div class="contact-box">
                             <span class="contact-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 01-2.4-1.5 9 9 0 01-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 00-.8.4 3.4 3.4 0 00-1 2.5 5.9 5.9 0 001.2 3.1 13.5 13.5 0 005.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 002.1-1.4 2.5 2.5 0 00.2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 01-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zm0-21.6A11.8 11.8 0 001.9 18l-1.7 6 6.2-1.6A11.8 11.8 0 1012 .2z"/></svg></span>
@@ -412,6 +411,8 @@
     </footer>
 
     <script src="/galerie/bilder.js?v=7"></script>
+    <script>const n=b=>b.datei.split('/').pop().slice(0,-4);const O=['taufkerze-lebensbaum-blau', 'taufkerzen-blau-kreuz-lebensbaum'];window.GALERIE=(window.GALERIE||[]).filter(b=>!O.includes(n(b)));</script>
     <script src="/js/main.js?v=13"></script>
+    <script src="/design/anfrage.js?v=1"></script>
 </body>
 </html>
