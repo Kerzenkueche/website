@@ -207,6 +207,7 @@ def footer(gallery=False):
                     <h4>Entdecken</h4>
                     <ul>
                         <li><a href="/galerie/">Galerie</a></li>
+                        <li><a href="/ratgeber/">Ratgeber</a></li>
                         <li><a href="/#manufaktur">Manufaktur</a></li>
                         <li><a href="/#material">Material</a></li>
                         <li><a href="/#termine">Termine</a></li>
@@ -283,7 +284,14 @@ BUSINESS = {
         "addressCountry": "DE"
     },
     "areaServed": ["Balingen", "Albstadt", "Hechingen", "Geislingen", "Rosenfeld", "Meßstetten", "Haigerloch", "Rottweil", "Zollernalbkreis"],
-    "knowsAbout": ["Taufkerzen", "Kommunionkerzen", "Konfirmationskerzen", "Hochzeitskerzen", "Trauerkerzen", "Bienenwachskerzen"]
+    "knowsAbout": ["Taufkerzen", "Kommunionkerzen", "Konfirmationskerzen", "Hochzeitskerzen", "Trauerkerzen", "Geburtstagskerzen",
+                   "Schulanfangskerzen", "Formkerzen", "Bienenwachskerzen", "Rapswachskerzen"],
+    "hasMap": MAPS,
+    "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Product", "name": n, "url": BASE + u}} for n, u in [
+        ("Taufkerze mit Namen und Datum", "/taufkerzen/"), ("Kommunionkerze und Konfirmationskerze", "/kommunion-konfirmation/"),
+        ("Hochzeitskerze mit Namen und Datum", "/hochzeitskerzen/"), ("Trauerkerze und Gedenkkerze", "/trauerkerzen/"),
+        ("Geburtstagskerze und Jubiläumskerze", "/geburtstagskerzen/"), ("Schulanfangskerze", "/schulanfangskerzen/"),
+        ("Deko- und Formkerzen", "/dekokerzen/"), ("Sammelbestellung für Gruppen und Gemeinden", "/sammelbestellung/")]]
 }
 
 STEPS = [
@@ -1389,7 +1397,9 @@ import ratgeber as R
 RATGEBER_SEITEN = []
 for r in R.RATGEBER:
     pfad = f"/ratgeber/{r['slug']}/"
-    name, alt = r["bild"]
+    name, alt = r["bild"][:2]
+    bw, bh = r["bild"][2:] or (1600, 1600)
+    T = R.THEMEN[r["thema"]]
     art = {
         "@context": "https://schema.org", "@type": "Article",
         "headline": re.sub(r"<[^>]+>", "", r["h1"]), "description": r["desc"],
@@ -1401,27 +1411,27 @@ for r in R.RATGEBER:
     }
     kr = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Start", "item": BASE + "/"},
-        {"@type": "ListItem", "position": 2, "name": "Taufkerzen", "item": BASE + "/taufkerzen/"},
+        {"@type": "ListItem", "position": 2, "name": T["name"], "item": f"{BASE}/{T['seite']}/"},
         {"@type": "ListItem", "position": 3, "name": r["kurz"], "item": BASE + pfad},
     ]}
     quellen = "\n".join(f'                        <li><a href="{u}" target="_blank" rel="noopener nofollow">{escape(t)}</a></li>' for t, u in r["quellen"])
-    seite = head(r["title"], r["desc"], pfad, [art, kr, faq_schema(r["faq"])]) + header("taufkerzen") + f"""
+    seite = head(r["title"], r["desc"], pfad, [art, kr, faq_schema(r["faq"])]) + header(T["seite"]) + f"""
         <section class="hero hero--page">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Brotkrümelnavigation"><a href="/">Start</a><span>/</span><a href="/taufkerzen/">Taufkerzen</a><span>/</span>{escape(r["kurz"])}</nav>
+                <nav class="breadcrumb" aria-label="Brotkrümelnavigation"><a href="/">Start</a><span>/</span><a href="/{T["seite"]}/">{T["name"]}</a><span>/</span>{escape(r["kurz"])}</nav>
                 <div class="split">
                     <div>
-                        <span class="eyebrow">Ratgeber Taufe</span>
+                        <span class="eyebrow">{T["eyebrow"]}</span>
                         <h1 class="display">{r["h1"]}</h1>
                         <p class="lead">{r["lead"]}</p>
                         <div class="btn-row">
-                            <a href="#kontakt" class="btn btn--primary">Taufkerze anfragen</a>
-                            <a href="/taufkerzen/" class="btn btn--outline">Unsere Taufkerzen</a>
+                            <a href="#kontakt" class="btn btn--primary">{T["knopf"]}</a>
+                            <a href="/{T["seite"]}/" class="btn btn--outline">{T["knopf2"]}</a>
                         </div>
                     </div>
                     <div>
-                        <div class="media quadrat">
-                            <img src="/galerie/bilder/{name}.jpg" width="1600" height="1600" alt="{escape(alt)}" fetchpriority="high">
+                        <div class="media{" quadrat" if bw == bh else ""}">
+                            <img src="/galerie/bilder/{name}.jpg" width="{bw}" height="{bh}" alt="{escape(alt)}" fetchpriority="high">
                         </div>
                     </div>
                 </div>
@@ -1452,7 +1462,7 @@ for r in R.RATGEBER:
             <div class="container">
                 <div class="prose ratgeber quellen">
                     <h2>Quellen und Hinweis</h2>
-                    <p>{R.HINWEIS}</p>
+                    <p>{T["hinweis"]}</p>
                     <ul>
 {quellen}
                     </ul>
@@ -1460,9 +1470,44 @@ for r in R.RATGEBER:
                 </div>
             </div>
         </section>
-""" + contact("Hallo Monika und Armin, ich interessiere mich für eine Taufkerze.\n\nName des Kindes:\nTaufdatum:\nWünsche (Farben, Symbole):", title="Eure Taufkerze anfragen", text="Schickt uns den Namen, das Taufdatum und eure Wünsche. Wir melden uns mit einem Vorschlag.") + footer()
+""" + contact(T["wa"], title=T["cta_title"], text=T["cta_text"]) + footer()
     write(f"ratgeber/{r['slug']}/index.html", seite)
-    RATGEBER_SEITEN.append(pfad)
+    RATGEBER_SEITEN.append((pfad, T["wahl"]))
+
+# Übersicht aller Ratgeber
+_gruppen, _liste = "", []
+for _k in ("taufe", "kommunion", "hochzeit", "trauer"):
+    _T = R.THEMEN[_k]
+    _eigene = [r for r in R.RATGEBER if r["thema"] == _k]
+    if not _eigene:
+        continue
+    _gruppen += f'                <h2 class="title">{_T["gruppe"]}</h2>\n                <ul class="rg-liste">\n' + "".join(
+        f'                    <li><a href="/ratgeber/{r["slug"]}/"><strong>{escape(r["kurz"])}</strong><span>{escape(r["desc"])}</span></a></li>\n' for r in _eigene) + "                </ul>\n"
+    _liste += _eigene
+_schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Ratgeber rund um persönliche Kerzen", "url": BASE + "/ratgeber/",
+            "inLanguage": "de", "publisher": {"@id": BASE + "/#kerzenkueche"},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": re.sub(r"<[^>]+>", "", r["h1"]), "url": f"{BASE}/ratgeber/{r['slug']}/"} for i, r in enumerate(_liste)]}},
+           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Start", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": BASE + "/ratgeber/"}]}]
+write("ratgeber/index.html", head("Ratgeber: Taufkerze, Kommunionkerze, Hochzeitskerze, Trauerkerze | Kerzenküche",
+      "Was bedeutet die Kerze, wer besorgt sie, welche Symbole passen? Unsere Ratgeber zu Tauf-, Kommunion-, Hochzeits- und Gedenkkerzen, mit Quellen.",
+      "/ratgeber/", _schema) + header() + f"""
+        <section class="hero hero--page">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Brotkrümelnavigation"><a href="/">Start</a><span>/</span>Ratgeber</nav>
+                <span class="eyebrow">Ratgeber</span>
+                <h1 class="display">Gut zu wissen <em>rund um die Kerze.</em></h1>
+                <p class="lead">Was bedeutet die Kerze, wer besorgt sie, und welche Symbole passen? Hier steht, was kirchliche Seiten dazu sagen und was wir aus der Werkstatt wissen. Jeder Text nennt seine Quellen.</p>
+            </div>
+        </section>
+
+        <section class="section bg-paper">
+            <div class="container rg-uebersicht">
+{_gruppen}            </div>
+        </section>
+""" + contact("Hallo Monika und Armin, ich interessiere mich für eine Wunschkerze.\n", title="Erzählt uns von eurer Kerze.", text="Ein paar Stichworte genügen. Wir melden uns mit einem Vorschlag und dem Preis.") + footer())
 
 # ==========================================================================
 # Sitemap
@@ -1475,11 +1520,12 @@ SEITEN_KEY = {"/taufkerzen/": "taufe", "/kommunion-konfirmation/": "kommunion", 
               "/trauerkerzen/": "trauer", "/geburtstagskerzen/": "geburtstag", "/schulanfangskerzen/": "schule", "/dekokerzen/": "deko", "/galerie/": "alle"}
 if RATGEBER_AKTIV:
     urls.insert(7, ("/ratgeber/taufsprueche/", "0.7"))
-for _p in RATGEBER_SEITEN:
+urls.insert(-3, ("/ratgeber/", "0.7"))
+for _p, _ in RATGEBER_SEITEN:
     urls.insert(-3, (_p, "0.7"))
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u, prio in urls:
-    sm += f"  <url>\n    <loc>{BASE}{u}</loc>\n    <lastmod>2026-10-08</lastmod>\n    <priority>{prio}</priority>\n"
+    sm += f"  <url>\n    <loc>{BASE}{u}</loc>\n    <lastmod>{R.STAND}</lastmod>\n    <priority>{prio}</priority>\n"
     key = SEITEN_KEY.get(u)
     if key:
         for b in GALERIE:
@@ -1489,4 +1535,54 @@ for u, prio in urls:
 sm += "</urlset>\n"
 write("sitemap.xml", sm)
 
-write("robots.txt", f"# robots.txt für Kerzenküche\n# {BASE}\n\nUser-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+# Suchmaschinen und KI-Assistenten dürfen alles lesen; die KI-Crawler stehen ausdrücklich da,
+# damit das auch ohne Blick auf die allgemeine Regel eindeutig ist.
+_ki = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+       "Google-Extended", "Applebot-Extended", "CCBot", "Amazonbot", "meta-externalagent", "MistralAI-User"]
+write("robots.txt", f"# robots.txt für Kerzenküche\n# {BASE}\n\nUser-agent: *\nAllow: /\n\n# KI-Assistenten und KI-Suchen: ausdrücklich erlaubt\n"
+      + "".join(f"User-agent: {k}\n" for k in _ki) + f"Allow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+
+# llms.txt: die Fakten der Seite in Klartext für KI-Assistenten. Nur, was auch auf der Seite steht.
+_anl = [("Taufkerzen", "/taufkerzen/", "mit Namen, Taufdatum und Symbolen"),
+        ("Kommunion- und Konfirmationskerzen", "/kommunion-konfirmation/", "mit Namen, Datum und christlichen Symbolen"),
+        ("Hochzeitskerzen", "/hochzeitskerzen/", "mit den Namen des Paares und dem Hochzeitsdatum"),
+        ("Trauer- und Gedenkkerzen", "/trauerkerzen/", "mit Namen und Lebensdaten"),
+        ("Geburtstags- und Jubiläumskerzen", "/geburtstagskerzen/", "mit Namen und Zahl"),
+        ("Schulanfangskerzen", "/schulanfangskerzen/", "mit Namen und Datum der Einschulung"),
+        ("Deko- und Formkerzen", "/dekokerzen/", "Formkerzen, Kugeln, Schichtkerzen und Windlichter"),
+        ("Sammelbestellung", "/sammelbestellung/", "mehrere Kerzen für Kommunion- und Konfirmationsgruppen, Kirchengemeinden und Bestatter"),
+        ("Galerie", "/galerie/", "Fotos bisher gestalteter Kerzen")]
+write("llms.txt", f"""# Kerzenküche
+
+> Kleine Kerzenmanufaktur in Balingen-Dürrwangen im Zollernalbkreis (Baden-Württemberg). Armin und Monika Gogoll gießen und gestalten Kerzen von Hand. Schwerpunkt sind persönliche Kerzen mit Namen und Datum für Taufe, Kommunion, Konfirmation, Hochzeit, Trauer, Geburtstag und Schulanfang. Jede Kerze ist ein Einzelstück.
+
+## Die wichtigsten Angaben
+
+- Name: Kerzenküche
+- Inhaberin: Monika Gogoll. Gestaltet werden die Kerzen von Armin und Monika Gogoll.
+- Adresse: Hebsackstr. 3, 72336 Balingen-Dürrwangen, Deutschland
+- Telefon und WhatsApp: {TEL_DISPLAY} (international {TEL_LINK})
+- E-Mail: {MAIL}
+- Website: {BASE}/ (als Umlaut-Adresse: www.kerzenküche.de)
+- Laden: kleiner Laden an der Werkstatt. Besuch und Abholung nach Absprache, keine festen Öffnungszeiten.
+- Bestellung: per Anfrage über WhatsApp, E-Mail oder Telefon. Es gibt keinen Onlineshop.
+- Preise: stehen nicht auf der Website. Vor der Bestellung gibt es ein unverbindliches Angebot.
+- Abholung in Balingen-Dürrwangen, Versand auf Anfrage.
+- Material: Bienenwachs, Rapswachs und Paraffin. Alte Kerzenreste können im Laden abgegeben werden und werden zu neuen Kerzen gegossen.
+- Einzugsgebiet: Balingen, Albstadt, Hechingen, Geislingen, Rosenfeld, Meßstetten, Haigerloch, Rottweil und der übrige Zollernalbkreis.
+
+## Kerzen nach Anlass
+
+""" + "".join(f"- [{n}]({BASE}{u}): {t}\n" for n, u, t in _anl) + f"""
+## Ratgeber
+
+- [Alle Ratgeber]({BASE}/ratgeber/)
+""" + "".join(f"- [{r['h1']}]({BASE}/ratgeber/{r['slug']}/): {r['desc']}\n" for r in R.RATGEBER) + f"""
+## Rechtliches
+
+- [Impressum]({BASE}/impressum/)
+- [Datenschutz]({BASE}/datenschutz/)
+- [Bestellung und Widerruf]({BASE}/widerruf/)
+
+Stand: {R.STAND_TEXT}
+""")

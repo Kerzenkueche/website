@@ -389,3 +389,12 @@ p, li, dd, .faq summary { text-wrap: pretty; }
 .besuch .b-route span { border-bottom: 1px solid rgba(251,243,228,.45); }
 .besuch a:hover span { border-bottom: 1px solid var(--glut); }
 @media (max-width: 899px) { .besuch { border-left: 0; border-top: 1px solid rgba(251,243,228,.16); padding: 2rem 0 0; margin-top: 2.5rem; max-width: none; } }
+
+/* Ratgeber-Übersicht */
+.rg-uebersicht .title { margin: 2.75rem 0 1.25rem; }
+.rg-uebersicht .title:first-child { margin-top: 0; }
+.rg-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.rg-liste a { display: flex; flex-direction: column; gap: .5rem; height: 100%; padding: 1.4rem 1.5rem; border-radius: 1rem; background: #fff; box-shadow: inset 0 0 0 1px #E8DFD3; text-decoration: none; color: var(--text); transition: box-shadow .2s, transform .2s; }
+.rg-liste a:hover { box-shadow: inset 0 0 0 1px var(--accent-dark), 0 18px 30px -22px rgba(67, 56, 53, .5); transform: translateY(-2px); }
+.rg-liste strong { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; line-height: 1.3; color: var(--primary); }
+.rg-liste span { font-size: .95rem; line-height: 1.55; color: var(--muted, #6B5F58); }
