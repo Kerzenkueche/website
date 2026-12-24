@@ -283,7 +283,7 @@ RATGEBER.append(dict(
                     <p>Ihr könnt auch ein eigenes Zeichen wählen. Manche Paare nehmen ein Motiv, das sich auf Einladung, Liedheft und Tischkarten wiederfindet. Unsere <a href="/hochzeitskerzen/">Hochzeitskerzen</a> gestalten wir mit euren Namen und eurem Datum.</p>
 
                     <h2>Wer besorgt die Hochzeitskerze?</h2>
-                    <p>In der Regel das Paar selbst. Checklisten mehrerer Bistümer führen die Hochzeitskerze unter den Dingen, die ihr zur Trauung mitbringt. Das Bistum Augsburg schreibt, dass viele Paare ihre Kerze selbst gestalten oder sie mit Namen und Datum anfertigen lassen.</p>
+                    <p>In der Regel das Paar selbst. Die Checkliste des Bistums Aachen führt die Hochzeitskerze unter den Dingen, die ihr zur Trauung mitbringt. Das Bistum Augsburg schreibt, dass viele Paare ihre Kerze selbst gestalten oder sie mit Namen und Datum anfertigen lassen.</p>
                     <p>In evangelischen Gemeinden lohnt die Frage, ob die Gemeinde zur Trauung etwas überreicht. evangelisch.de nennt das als Punkt für die Vorbereitung.</p>
 
                     <h2>Und nach der Hochzeit?</h2>
@@ -435,6 +435,8 @@ Q_T_BAYERN = ("Evangelisch-Lutherische Kirche in Bayern: Was passiert nach der B
 Q_T_ELKWUE = ("Evangelische Landeskirche in Württemberg: Gottesdienstbuch Bestattung, Abschiedssegen (PDF)", "https://www.elk-wue.de/fileadmin/Downloads/Glauben/Feiern/Bestattungsagende/Gottesdienstbuch_Bestattung_S._19-32_Abschiedssegen.pdf")
 Q_T_DRS = ("Diözese Rottenburg-Stuttgart: Der Trauer Raum geben", "https://www.drs.de/aktuelles/der-trauer-raum-geben/")
 Q_T_LINZ = ("Diözese Linz: Sternenkinder. Leitfaden für Gedenkstätten (PDF)", "https://dioezese-linz.at/dl/ttKpJKJknLKMLJqx4KJK/Leitfaden_Sternenkinder_pdf")
+Q_T_LICHT = ("katholisch.de: Licht bringt Geborgenheit", "https://www.katholisch.de/artikel/1852-licht-bringt-geborgenheit")
+Q_T_GEDENKTAGE = ("Erzbistum Köln: Kirchliche Gedenktage (Sechswochenamt, Jahrgedächtnis)", "https://www.erzbistum-koeln.de/seelsorge_und_glaube/abschied-und-trost/erinnern-gedenken/kirchliche-gedenktage/index.html")
 Q_T_WCL = ("evangelisch.de: Weltweiter Gedenktag für verstorbene Kinder", "https://www.evangelisch.de/inhalte/179606/13-12-2020/weltweiter-gedenktag-angehoerige-erinnern-verstorbenen-kinder-sternenkinder-worldwide-candle-light")
 
 RATGEBER.append(dict(
@@ -475,7 +477,7 @@ RATGEBER.append(dict(
                     <ul>
                         <li><strong>Allerheiligen und Allerseelen (1. und 2. November):</strong> In der katholischen Kirche ist Allerseelen der Gedenktag für die Verstorbenen. Die Gräber werden geschmückt und gesegnet, auf den Friedhöfen brennen Lichter.</li>
                         <li><strong>Ewigkeitssonntag, auch Totensonntag:</strong> Evangelische Gemeinden gedenken der Verstorbenen am Sonntag vor dem ersten Advent. In vielen Gottesdiensten werden die Namen verlesen und Kerzen für sie angezündet.</li>
-                        <li><strong>Sechswochenamt und Jahrgedächtnis:</strong> In katholischen Gemeinden gibt es mancherorts eine Messe sechs Wochen nach dem Tod und eine zum ersten Jahrestag.</li>
+                        <li><strong>Sechswochenamt und Jahrgedächtnis:</strong> Nach altem katholischem Brauch kommen Angehörige sechs Wochen nach dem Tod und nach einem Jahr noch einmal zu einem Gottesdienst zusammen.</li>
                         <li><strong>Zweiter Sonntag im Dezember:</strong> Am weltweiten Gedenktag für verstorbene Kinder stellen Angehörige um 19 Uhr eine brennende Kerze ins Fenster.</li>
                     </ul>
                     <p>Manche zünden ihre Kerze auch am Geburtstag oder am Todestag an, oder einfach dann, wenn sie an den Menschen denken. Dafür gibt es keine Vorgabe.</p>
@@ -500,5 +502,5 @@ RATGEBER.append(dict(
         ("Wie schnell ist eine Gedenkkerze fertig?",
          "Das hängt davon ab, wie viel gerade in der Werkstatt ansteht. Ruft am besten kurz an, wenn es eilt. Wir sagen euch ehrlich, was möglich ist."),
     ],
-    quellen=[Q_T_DBK, Q_T_OSTERKERZE, Q_T_LICHTER, Q_T_ELKWUE, Q_T_DRS, Q_T_SYMBOLE, Q_T_DOMRADIO, Q_T_BAYERN, Q_T_LINZ, Q_T_WCL],
+    quellen=[Q_T_DBK, Q_T_OSTERKERZE, Q_T_LICHT, Q_T_LICHTER, Q_T_GEDENKTAGE, Q_T_ELKWUE, Q_T_DRS, Q_T_SYMBOLE, Q_T_DOMRADIO, Q_T_BAYERN, Q_T_LINZ, Q_T_WCL],
 ))
