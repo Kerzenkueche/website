@@ -12,17 +12,17 @@ DUNKEL, GOLD, GRAU = (46, 36, 33), (176, 122, 44), (104, 92, 86)
 
 BILDER = {  # Datei: (Foto, Zeile 1, Zeile 2, Unterzeile)
     "start": ("taufkerzen-blau-kreuz-lebensbaum", "Personalisierte", "Kerzen", "Von Hand gemacht in Balingen"),
-    "taufkerzen": ("taufkerzen-rosa-maedchen", "Taufkerzen", "mit Namen & Datum", "Von Hand gemacht in Balingen"),
-    "kommunion-konfirmation": ("kommunionkerze-holy-communion", "Kommunion &", "Konfirmation", "Kerzen mit Namen und Datum"),
+    "taufkerzen": ("taufkerzen-rosa-maedchen", "Taufkerzen", "mit Namen und Datum", "Von Hand gemacht in Balingen"),
+    "kommunion-konfirmation": ("kommunionkerze-holy-communion", "Kommunion und", "Konfirmation", "Kerzen mit Namen und Datum"),
     "hochzeitskerzen": ("hochzeitskerze-blaetterkranz", "Hochzeitskerzen", "mit euren Namen", "Von Hand gemacht in Balingen"),
-    "trauerkerzen": ("trauerkerze-fuer-immer-in-unserem-herzen", "Trauer- &", "Gedenkkerzen", "Behutsam von Hand gestaltet"),
-    "geburtstagskerzen": ("geburtstagskerzen-jubilaeum", "Geburtstag &", "Jubiläum", "Kerzen mit Namen und Zahl"),
+    "trauerkerzen": ("trauerkerze-fuer-immer-in-unserem-herzen", "Trauer- und", "Gedenkkerzen", "Behutsam von Hand gestaltet"),
+    "geburtstagskerzen": ("geburtstagskerzen-jubilaeum", "Geburtstag", "und Jubiläum", "Kerzen mit Namen und Zahl"),
     "schulanfangskerzen": ("schulanfangskerze-abc-schultueten", "Kerzen zum", "Schulanfang", "Mit Namen und Datum"),
-    "dekokerzen": ("formkerzen-creme-gedreht", "Deko- &", "Formkerzen", "Handgegossen in Balingen"),
-    "sammelbestellung": ("kommunionkerze-regenbogen-kreuz", "Kerzen für Gruppen", "& Gemeinden", "Sammelbestellung in Balingen"),
+    "dekokerzen": ("formkerzen-creme-gedreht", "Deko- und", "Formkerzen", "Handgegossen in Balingen"),
+    "sammelbestellung": ("kommunionkerze-regenbogen-kreuz", "Kerzen für Gruppen", "und Gemeinden", "Sammelbestellung in Balingen"),
     "galerie": ("kommunionkerze-rosen-blau", "Galerie", "unserer Kerzen", "Von Hand gemacht in Balingen"),
     "ratgeber-taufkerze-wer-kauft": ("taufkerzen-blau-kreuz-lebensbaum", "Wer kauft die", "Taufkerze?", "Ratgeber der Kerzenküche"),
-    "ratgeber-taufkerze-bedeutung": ("taufkerze-rosa-herz-schmetterling", "Die Taufkerze:", "Bedeutung & Ablauf", "Ratgeber der Kerzenküche"),
+    "ratgeber-taufkerze-bedeutung": ("taufkerze-rosa-herz-schmetterling", "Die Taufkerze:", "Bedeutung und Ablauf", "Ratgeber der Kerzenküche"),
     "ratgeber-taufkerze-symbole": ("taufkerze-blaue-rosen-sonne-fische", "Symbole auf der", "Taufkerze", "Ratgeber der Kerzenküche"),
 }
 

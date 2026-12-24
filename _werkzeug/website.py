@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as b
 
 PRE = ""            # für einen Entwurf in einem Unterordner: z. B. "/_entwurf"
-V = "7"             # bei Änderungen an design.css oder anfrage.js erhöhen
+V = "8"             # bei Änderungen an design.css oder anfrage.js erhöhen
 
 FAQ = [
     ("Was kostet eine personalisierte Kerze?",
@@ -245,6 +245,10 @@ def fertig(html, js=f'<script src="/design/anfrage.js?v={V}"></script>'):
         html = html.replace("    <script>document", f'    <link rel="stylesheet" href="/design/design.css?v={V}">\n    <script>document', 1)
     seiten = "galerie|impressum|datenschutz|widerruf|ratgeber|" + "|".join(s for s, _ in b.ANLAESSE)
     html = re.sub(rf'href="/((?:{seiten})/[^"]*|#[^"]*|)"', lambda m: f'href="{PRE}/{m[1]}"', html)
+    # In der Überschriftenschrift steht „und“ statt &: das Zeichen passt dort nicht zur Schrift
+    und = lambda m: m[0].replace("&amp;", "und")
+    html = re.sub(r"<h([123])\b[^>]*>.*?</h\1>", und, html, flags=re.S)
+    html = re.sub(r'<strong>[^<]*</strong>|<(?:span|p) class="(?:gallery-name|footer-sign|fest-gruss)">[^<]*', und, html)
     html = ersetze(r'class="nav-cta">Kontakt</a>', 'class="nav-cta">Kerze anfragen</a>', html)
     html = ersetze(r'class="btn btn--primary">Kontakt &amp; Anfrage</a>', 'class="btn btn--primary">Kerze anfragen</a>', html)
     return html.replace("</body>", f"    {js}\n</body>")
