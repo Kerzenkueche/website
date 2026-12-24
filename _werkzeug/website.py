@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as b
 
 PRE = ""            # für einen Entwurf in einem Unterordner: z. B. "/_entwurf"
-V = "6"             # bei Änderungen an design.css oder anfrage.js erhöhen
+V = "7"             # bei Änderungen an design.css oder anfrage.js erhöhen
 
 FAQ = [
     ("Was kostet eine personalisierte Kerze?",
@@ -23,7 +23,7 @@ FAQ = [
      "Die meisten holen ihre Kerze bei uns in Balingen-Dürrwangen ab. Versand ist auf Anfrage möglich."),
 ]
 
-WAHL = ["Taufe", "Kommunion", "Konfirmation", "Hochzeit", "Trauer", "Geburtstag", "Schulanfang", "Etwas anderes"]
+WAHL = ["Taufe", "Kommunion", "Konfirmation", "Hochzeit", "Trauer", "Geburtstag", "Schulanfang", "Mehrere Kerzen", "Etwas anderes"]
 
 
 def anfrage(wahl=WAHL, titel="", text=""):
@@ -258,7 +258,7 @@ b.write("index.html", fertig(html))
 UNTER = {
     "taufkerzen": ["Taufe"], "kommunion-konfirmation": ["Kommunion", "Konfirmation"], "hochzeitskerzen": ["Hochzeit"],
     "trauerkerzen": ["Trauer"], "geburtstagskerzen": ["Geburtstag"],
-    "schulanfangskerzen": ["Schulanfang"], "dekokerzen": ["Deko"],
+    "schulanfangskerzen": ["Schulanfang"], "dekokerzen": ["Deko"], "sammelbestellung": ["Mehrere Kerzen"],
 }
 
 
@@ -284,6 +284,7 @@ TITEL = {
     "geburtstagskerzen": (["geburtstagskerzen-jubilaeum", "jubilaeumskerze-fotodruck"], None),
     "schulanfangskerzen": (["schulanfangskerze-abc-schultueten"], None),
     "dekokerzen": (["formkerzen-creme-gedreht", "windlicht-gepresste-blueten"], ["formkerzen-creme-gedreht", "windlicht-gepresste-blueten"]),
+    "sammelbestellung": (["kommunionkerze-regenbogen-kreuz", "kommunionkerze-gruen-kelch-fische"], None),
 }
 ALT = {kurzname(g): g.get("titel", "") for g in b.GALERIE}
 from PIL import Image
@@ -298,7 +299,7 @@ def titelbild(name, erstes):
 for slug, wahl in UNTER.items():
     h = lesen(f"{slug}/index.html")
     bilder, ohne = TITEL[slug]
-    h = ersetze(r'<div class="media">.*?</div>', f'<div class="media{" zwei" if len(bilder) > 1 else ""}{" quadrat" if slug == "taufkerzen" else ""}{" gleich" if slug in ("dekokerzen", "geburtstagskerzen") else ""}">' + "".join(titelbild(n, i == 0) for i, n in enumerate(bilder)) + "</div>", h)
+    h = ersetze(r'<div class="media">.*?</div>', f'<div class="media{" zwei" if len(bilder) > 1 else ""}{" quadrat" if slug == "taufkerzen" else ""}{" gleich" if slug in ("dekokerzen", "geburtstagskerzen", "sammelbestellung") else ""}">' + "".join(titelbild(n, i == 0) for i, n in enumerate(bilder)) + "</div>", h)
     key = re.search(r'data-galerie="([^"]*)"', h)[1]
     if ohne is None:   # zu wenige weitere Kerzen: alle stehen schon oben, kein eigener Beispiel-Abschnitt
         h = ersetze(r'\s*<section id="beispiele".*?</section>', "", h)
@@ -325,6 +326,10 @@ for slug, wahl in UNTER.items():
     h = h.replace("So entsteht eure Kerze.", "So kommt ihr zu eurer Kerze.")
     if slug == "dekokerzen":
         h = h.replace("Was wir für euch gestalten.", "Was es bei uns gibt.")
+    if slug == "sammelbestellung":
+        h = h.replace("Was wir für euch gestalten.", "Für wen wir mehrere Kerzen fertigen.")
+    if slug == "kommunion-konfirmation":   # Hinweis für Gruppen, die Saison beginnt im Januar
+        h = h.replace('<section id="kontakt"', '<section class="wissen"><div class="innen"><h2>Kerzen für die ganze Gruppe?</h2><ul><li><a href="/sammelbestellung/">Zur Sammelbestellung für Kommunion und Konfirmation</a></li></ul></div></section>\n        <section id="kontakt"', 1)
     b.write(f"{slug}/index.html", fertig(h))
 for pfad in b.RATGEBER_SEITEN:
     rel = pfad.strip("/") + "/index.html"

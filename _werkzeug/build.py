@@ -19,6 +19,7 @@ ANLAESSE = [
     ("geburtstagskerzen", "Geburtstag & Jubiläum"),
     ("schulanfangskerzen", "Schulanfang"),
     ("dekokerzen", "Deko- & Formkerzen"),
+    ("sammelbestellung", "Gruppen & Gemeinden"),
 ]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>'
@@ -912,6 +913,37 @@ PAGES.append(dict(
     cta_title="Deko-Kerze anfragen",
 ))
 
+PAGES.append(dict(
+    slug="sammelbestellung", key="kommunion", name="Gruppen & Gemeinden",
+    title="Kerzen für Gruppen, Gemeinden & Bestatter | Kerzenküche Balingen",
+    desc="Mehrere persönliche Kerzen auf einmal: für Kommunion- und Konfirmationsgruppen, Kirchengemeinden und Bestatter. Von Hand gemacht in Balingen.",
+    eyebrow="Sammelbestellung",
+    h1="Kerzen für Gruppen <em>&amp; Gemeinden.</em>",
+    intro="Ihr braucht mehrere Kerzen auf einmal – für die Kommunionkinder, die Konfirmanden, die Täuflinge eurer Gemeinde oder für Trauerfeiern? Jede Kerze bekommt ihren eigenen Namen, alle passen zusammen.",
+    img=("/galerie/bilder/kommunionkerze-regenbogen-kreuz.jpg", 1600, 1600, "Kommunionkerze mit Regenbogenkreuz und Fischband"),
+    options=[
+        ("Kommunion &amp; Konfirmation", "Kerzen für die ganze Gruppe, jede mit eigenem Namen und Datum."),
+        ("Kirchengemeinden", "Taufkerzen für die Täuflinge eurer Gemeinde."),
+        ("Bestatter", "Gedenkkerzen mit Namen und Daten für die Trauerfeier."),
+        ("Vereine, Firmen, Jubiläen", "Ihr habt etwas anderes vor? Schreibt uns, wir sagen euch, was möglich ist."),
+    ],
+    note="Wir fertigen jede Kerze von Hand. Meldet euch deshalb früh – wir sagen euch ehrlich, welche Stückzahl bis zu eurem Termin machbar ist.",
+    faq=[
+        ("Wie früh sollten wir anfragen?",
+         "So früh wie möglich. Je größer die Gruppe, desto mehr Vorlauf brauchen wir. Fragt auch, wenn es knapp ist – wir sagen euch ehrlich, ob es klappt."),
+        ("Was kostet eine Sammelbestellung?",
+         "Das hängt von Stückzahl, Größe und Gestaltung ab. Ihr bekommt vorab ein unverbindliches Angebot für die ganze Gruppe."),
+        ("Können die Kerzen unterschiedlich aussehen?",
+         "Ja. Üblich ist ein gemeinsamer Stil, bei dem jede Kerze ihren eigenen Namen trägt. Was darüber hinaus möglich ist, besprechen wir mit euch."),
+        ("Bekommen wir eine Rechnung?",
+         "Ja. Als Kleinunternehmerin gemäß § 19 UStG weisen wir darauf keine Umsatzsteuer aus."),
+        ("Wie kommen die Kerzen zu uns?",
+         "Die meisten holen ihre Kerzen bei uns in Balingen-Dürrwangen ab. Versand ist auf Anfrage möglich."),
+    ],
+    wa="Hallo Monika und Armin, wir brauchen mehrere Kerzen.\n\nAnlass:\nStückzahl:\nTermin:\nWünsche:",
+    cta_title="Sammelbestellung anfragen",
+))
+
 for p in PAGES:
     opts = "\n".join(f"                    <li><strong>{t}</strong><span>{d}</span></li>" for t, d in p["options"])
     src, w, h, alt = p["img"]
@@ -1437,7 +1469,7 @@ for r in R.RATGEBER:
 # ==========================================================================
 
 urls = [("/", "1.0"), ("/taufkerzen/", "0.9"), ("/kommunion-konfirmation/", "0.9"), ("/hochzeitskerzen/", "0.9"),
-        ("/trauerkerzen/", "0.9"), ("/geburtstagskerzen/", "0.9"), ("/schulanfangskerzen/", "0.8"), ("/dekokerzen/", "0.8"), ("/galerie/", "0.8"),
+        ("/trauerkerzen/", "0.9"), ("/geburtstagskerzen/", "0.9"), ("/schulanfangskerzen/", "0.8"), ("/dekokerzen/", "0.8"), ("/sammelbestellung/", "0.8"), ("/galerie/", "0.8"),
         ("/impressum/", "0.2"), ("/datenschutz/", "0.2"), ("/widerruf/", "0.2")]
 SEITEN_KEY = {"/taufkerzen/": "taufe", "/kommunion-konfirmation/": "kommunion", "/hochzeitskerzen/": "hochzeit",
               "/trauerkerzen/": "trauer", "/geburtstagskerzen/": "geburtstag", "/schulanfangskerzen/": "schule", "/dekokerzen/": "deko", "/galerie/": "alle"}

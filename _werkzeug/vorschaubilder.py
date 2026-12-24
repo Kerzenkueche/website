@@ -19,6 +19,7 @@ BILDER = {  # Datei: (Foto, Zeile 1, Zeile 2, Unterzeile)
     "geburtstagskerzen": ("geburtstagskerzen-jubilaeum", "Geburtstag &", "Jubiläum", "Kerzen mit Namen und Zahl"),
     "schulanfangskerzen": ("schulanfangskerze-abc-schultueten", "Kerzen zum", "Schulanfang", "Mit Namen und Datum"),
     "dekokerzen": ("formkerzen-creme-gedreht", "Deko- &", "Formkerzen", "Handgegossen in Balingen"),
+    "sammelbestellung": ("kommunionkerze-regenbogen-kreuz", "Kerzen für Gruppen", "& Gemeinden", "Sammelbestellung in Balingen"),
     "galerie": ("kommunionkerze-rosen-blau", "Galerie", "unserer Kerzen", "Von Hand gemacht in Balingen"),
     "ratgeber-taufkerze-wer-kauft": ("taufkerzen-blau-kreuz-lebensbaum", "Wer kauft die", "Taufkerze?", "Ratgeber der Kerzenküche"),
     "ratgeber-taufkerze-bedeutung": ("taufkerze-rosa-herz-schmetterling", "Die Taufkerze:", "Bedeutung & Ablauf", "Ratgeber der Kerzenküche"),

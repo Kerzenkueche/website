@@ -2,7 +2,7 @@
 {
   const FELDER = {
     Taufe: ['Name des Kindes', 'Taufdatum'], Kommunion: ['Name des Kindes', 'Datum der Kommunion'], Konfirmation: ['Name', 'Datum der Konfirmation'],
-    Hochzeit: ['Eure Vornamen', 'Hochzeitsdatum'], Trauer: ['Name', 'Lebensdaten'], Geburtstag: ['Name', 'Geburtstag oder Zahl'], Schulanfang: ['Name des Kindes', 'Datum der Einschulung'], Deko: ['Welche Kerze', 'Bis wann'], 'Etwas anderes': ['Name auf der Kerze', 'Datum']
+    Hochzeit: ['Eure Vornamen', 'Hochzeitsdatum'], Trauer: ['Name', 'Lebensdaten'], Geburtstag: ['Name', 'Geburtstag oder Zahl'], Schulanfang: ['Name des Kindes', 'Datum der Einschulung'], Deko: ['Welche Kerze', 'Bis wann'], 'Mehrere Kerzen': ['Anlass und Stückzahl', 'Termin'], 'Etwas anderes': ['Name auf der Kerze', 'Datum']
   };
   for (const f of document.querySelectorAll('.anfrage')) {
     const el = f.elements, wa = f.querySelector('.a-wa'), mail = f.querySelector('.a-mail');
@@ -12,8 +12,8 @@
       const [n, d] = FELDER[anlass] || ['Name auf der Kerze', 'Datum'];
       f.querySelector('.l-name').textContent = n; f.querySelector('.l-datum').textContent = d;
       for (const k of f.querySelectorAll('.wahl button')) k.setAttribute('aria-pressed', k.dataset.w === anlass);
-      const name = el.name.value.trim(), zeilen = [['Anlass', anlass], [n, name], [d, el.datum.value.trim()], ['Wünsche', el.wunsch.value.trim()]];
-      const text = 'Hallo Monika und Armin, ich interessiere mich für ' + (anlass === 'Deko' ? 'eure Deko-Kerzen' : 'eine personalisierte Kerze') + '.\n\n' + zeilen.map(z => z[0] + ': ' + z[1]).join('\n');
+      const name = el.name.value.trim(), zeilen = [['Anlass', anlass], [n, name], [d, el.datum.value.trim()], ['Wünsche', el.wunsch.value.trim()]].filter(z => !(z[0] === 'Anlass' && anlass === 'Mehrere Kerzen'));
+      const text = 'Hallo Monika und Armin, ich interessiere mich für ' + (anlass === 'Deko' ? 'eure Deko-Kerzen' : anlass === 'Mehrere Kerzen' ? 'mehrere Kerzen (Sammelbestellung)' : 'eine personalisierte Kerze') + '.\n\n' + zeilen.map(z => z[0] + ': ' + z[1]).join('\n');
       wa.href = nummer + '?text=' + encodeURIComponent(text);
       mail.href = adresse + '?subject=' + encodeURIComponent('Anfrage personalisierte Kerze' + (anlass ? ': ' + anlass : '')) + '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
     };

@@ -67,6 +67,11 @@
     <image:image><image:loc>https://www.xn--kerzenkche-geb.de/galerie/bilder/formkerzen-weiss-kugel-blau.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.xn--kerzenkche-geb.de/sammelbestellung/</loc>
+    <lastmod>2026-10-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.xn--kerzenkche-geb.de/galerie/</loc>
     <lastmod>2026-10-08</lastmod>
     <priority>0.8</priority>
